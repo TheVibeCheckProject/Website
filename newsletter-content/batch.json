@@ -1,181 +1,8 @@
 {
-  "generated": "2026-11-02",
-  "start_date": "2026-11-01",
-  "end_date": "2026-12-31",
+  "generated": "2026-12-04",
+  "start_date": "2026-11-20",
+  "end_date": "2027-01-31",
   "emails": [
-    {
-      "date": "2026-11-01",
-      "type": "AFFIRMATION",
-      "subject": "a slow start to november",
-      "preview_text": "You can enter this new month at your own pace.",
-      "intro": "Welcome to November.",
-      "affirmation": "You are allowed to move gently into this new month. There is no rush to prove anything today.",
-      "reflection": "Let yourself arrive softly. The days ahead will unfold one by one."
-    },
-    {
-      "date": "2026-11-02",
-      "type": "AFFIRMATION",
-      "subject": "meeting this monday with ease",
-      "preview_text": "Take this morning one small step at a time.",
-      "intro": "Good morning.",
-      "affirmation": "You do not have to carry the whole week at once. Just focus on what is right in front of you.",
-      "reflection": "Notice what feels heavy and set down whatever can wait. One simple breath is enough."
-    },
-    {
-      "date": "2026-11-03",
-      "type": "AFFIRMATION",
-      "subject": "honoring what you need today",
-      "preview_text": "Your energy levels are valid, exactly as they are.",
-      "intro": "A gentle check-in for your Tuesday.",
-      "affirmation": "You are allowed to listen to your body and adjust your pace whenever you need to.",
-      "reflection": "Resting is not something you must earn. It is a necessary part of being human."
-    },
-    {
-      "date": "2026-11-04",
-      "type": "AFFIRMATION",
-      "subject": "quiet confidence in who you are",
-      "preview_text": "You do not need to be loud to be strong.",
-      "intro": "",
-      "affirmation": "Your quiet efforts matter just as much as the visible ones. You are doing meaningful work.",
-      "reflection": "Trust the progress you cannot yet see. Growth happens quietly beneath the surface."
-    },
-    {
-      "date": "2026-11-05",
-      "type": "AFFIRMATION",
-      "subject": "letting go of what is finished",
-      "preview_text": "You can release what is no longer yours to carry.",
-      "intro": "A gentle reminder for today.",
-      "affirmation": "You have permission to put down old expectations and make room for peace.",
-      "reflection": "Notice where you are holding tension. Let your shoulders soften as you read this."
-    },
-    {
-      "date": "2026-11-06",
-      "type": "AFFIRMATION",
-      "subject": "celebrating how far you have come",
-      "preview_text": "You made it through another week.",
-      "intro": "Happy Friday.",
-      "affirmation": "You handled difficult moments this week with grace, even when it felt messy.",
-      "reflection": "Acknowledge your own resilience today. You are stronger and kinder than you realize."
-    },
-    {
-      "date": "2026-11-07",
-      "type": "AFFIRMATION",
-      "subject": "space just for yourself",
-      "preview_text": "Today belongs to you and your own rhythm.",
-      "intro": "",
-      "affirmation": "You deserve uninterrupted time to recharge without guilt or explanation.",
-      "reflection": "Do something purely for your own joy today, however small it may be."
-    },
-    {
-      "date": "2026-11-08",
-      "type": "AFFIRMATION",
-      "subject": "the warmth of simple things",
-      "preview_text": "Find comfort in the ordinary moments today.",
-      "intro": "A calm Sunday note.",
-      "affirmation": "You can find genuine peace in simple comforts: a warm drink, quiet air, a still room.",
-      "reflection": "Let the small, grounding details anchor you. You are safe in this present moment."
-    },
-    {
-      "date": "2026-11-09",
-      "type": "AFFIRMATION",
-      "subject": "trusting your own inner timing",
-      "preview_text": "You are not behind where you need to be.",
-      "intro": "",
-      "affirmation": "Your path is entirely your own. You do not need to match anyone else's speed.",
-      "reflection": "Comparison only steals your present peace. Keep walking forward at your natural pace."
-    },
-    {
-      "date": "2026-11-10",
-      "type": "AFFIRMATION",
-      "subject": "giving yourself grace today",
-      "preview_text": "Perfection is never required of you.",
-      "intro": "Here is your morning reminder.",
-      "affirmation": "You are allowed to make mistakes and still be deeply worthy of love and respect.",
-      "reflection": "Treat yourself with the same gentle patience you would offer a loved one."
-    },
-    {
-      "date": "2026-11-11",
-      "type": "OCCASION",
-      "subject": "honoring courage and quiet service",
-      "preview_text": "Taking a moment today for reflection and gratitude.",
-      "intro": "On this Veterans Day.",
-      "affirmation": "You can honor courage by standing firm in your own integrity and kindness.",
-      "reflection": "Take a quiet moment of stillness today. Peace is something we nurture together.",
-      "occasion": "Veterans Day"
-    },
-    {
-      "date": "2026-11-12",
-      "type": "AFFIRMATION",
-      "subject": "your voice matters here",
-      "preview_text": "What you have to say holds real value.",
-      "intro": "",
-      "affirmation": "Your thoughts and feelings deserve to take up space. Speak your truth with kindness.",
-      "reflection": "You do not need to shrink to make others comfortable. Stand tall in your own truth."
-    },
-    {
-      "date": "2026-11-13",
-      "type": "OCCASION",
-      "subject": "kindness starting with yourself",
-      "preview_text": "On World Kindness Day, begin from within.",
-      "intro": "Happy World Kindness Day.",
-      "affirmation": "You deserve the very same tenderness and compassion that you so freely give away.",
-      "reflection": "Let your self-talk be soft and forgiving today. Kindness always starts at home.",
-      "occasion": "World Kindness Day"
-    },
-    {
-      "date": "2026-11-14",
-      "type": "AFFIRMATION",
-      "subject": "embracing the quiet margins",
-      "preview_text": "You do not have to fill every empty hour.",
-      "intro": "",
-      "affirmation": "Unscheduled time is not wasted time; it is space for your spirit to breathe.",
-      "reflection": "Enjoy the stillness of an open afternoon. There is nowhere else you need to be."
-    },
-    {
-      "date": "2026-11-15",
-      "type": "AFFIRMATION",
-      "subject": "midway through the month",
-      "preview_text": "Take a gentle pause to see how you are feeling.",
-      "intro": "A quiet Sunday check-in.",
-      "affirmation": "You have navigated this month with patience, and you are doing better than you know.",
-      "reflection": "Breathe in deeply and exhale slowly. You are steady, grounded, and whole."
-    },
-    {
-      "date": "2026-11-16",
-      "type": "AFFIRMATION",
-      "subject": "clarity over endless hustle",
-      "preview_text": "Choose what truly matters to you today.",
-      "intro": "Starting your week with clarity.",
-      "affirmation": "You do not need to do everything today. Doing one thing with intention is enough.",
-      "reflection": "Focus your energy where it feels meaningful. The rest can wait for its turn."
-    },
-    {
-      "date": "2026-11-17",
-      "type": "AFFIRMATION",
-      "subject": "softening your inner dialogue",
-      "preview_text": "Notice the tone you use with yourself.",
-      "intro": "",
-      "affirmation": "You are allowed to speak to yourself with gentleness, even when things feel challenging.",
-      "reflection": "When frustration arises, pause and choose words of patience. You are still learning."
-    },
-    {
-      "date": "2026-11-18",
-      "type": "AFFIRMATION",
-      "subject": "steady ground beneath you",
-      "preview_text": "You can find your footing even in uncertain times.",
-      "intro": "A midweek reminder for you.",
-      "affirmation": "You possess an inner stillness that external chaos cannot take from you.",
-      "reflection": "Feel your feet firmly on the ground right now. You are centered and safe."
-    },
-    {
-      "date": "2026-11-19",
-      "type": "AFFIRMATION",
-      "subject": "boundaries that protect your peace",
-      "preview_text": "It is okay to say no to what drains you.",
-      "intro": "",
-      "affirmation": "Your boundaries are an act of self-respect. Protecting your energy is always valid.",
-      "reflection": "You never need to apologize for needing quiet. Guard your peace with loving resolve."
-    },
     {
       "date": "2026-11-20",
       "type": "AFFIRMATION",
@@ -558,6 +385,287 @@
       "affirmation": "You can close this chapter with peace in your heart and enter the new year at your own gentle pace.",
       "reflection": "There is no need to rush into resolutions. Simply bring your kind, resilient heart into what comes next.",
       "occasion": "New Year's Eve"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "OCCASION",
+      "subject": "starting quietly today",
+      "preview_text": "A clean slate does not demand sudden changes.",
+      "intro": "Happy New Year.",
+      "affirmation": "You do not need to reinvent yourself today. You are already whole and worthy as you begin.",
+      "reflection": "Take a soft breath and let the year start softly. There is no timeline you have to beat.",
+      "occasion": "New Year's Day"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "AFFIRMATION",
+      "subject": "taking things one step at a time",
+      "preview_text": "Let yourself move at your own natural pace.",
+      "intro": "Good morning.",
+      "affirmation": "You are allowed to move slowly through this Saturday, without feeling behind.",
+      "reflection": "Notice the ease that comes when you stop hurrying. Rest is a worthy choice today."
+    },
+    {
+      "date": "2027-01-03",
+      "type": "AFFIRMATION",
+      "subject": "room to simply be",
+      "preview_text": "Give yourself permission to pause.",
+      "intro": "A gentle thought for your Sunday morning.",
+      "affirmation": "You do not have to earn your quiet time; breathing and resting are always enough.",
+      "reflection": "Let your shoulders drop away from your ears. Settle into the comfort of this day."
+    },
+    {
+      "date": "2027-01-04",
+      "type": "AFFIRMATION",
+      "subject": "gentle focus for your monday",
+      "preview_text": "Meet the new week with kindness.",
+      "intro": "",
+      "affirmation": "You have all the patience you need to meet whatever comes your way today.",
+      "reflection": "Take each task as it comes, one single thing at a time. You do not need to solve the whole week today."
+    },
+    {
+      "date": "2027-01-05",
+      "type": "AFFIRMATION",
+      "subject": "listening to your own needs",
+      "preview_text": "Your body and mind know what they need.",
+      "intro": "Here is a small reminder.",
+      "affirmation": "You can honor what your energy permits today without offering any apologies.",
+      "reflection": "Checking in with yourself is a form of respect. Give yourself what you truly need."
+    },
+    {
+      "date": "2027-01-06",
+      "type": "AFFIRMATION",
+      "subject": "clearing away quiet doubts",
+      "preview_text": "Your worth is steady and unchanging.",
+      "intro": "",
+      "affirmation": "You are doing much better than you give yourself credit for.",
+      "reflection": "Self-criticism can be loud, but your quiet effort speaks louder. Trust your progress."
+    },
+    {
+      "date": "2027-01-07",
+      "type": "AFFIRMATION",
+      "subject": "staying rooted in your center",
+      "preview_text": "Find your steady balance amidst the noise.",
+      "intro": "Good morning to you.",
+      "affirmation": "You carry a quiet calm inside you that the outside world cannot take away.",
+      "reflection": "Whenever things feel scattered, pause and return to that calm center. It is always there waiting."
+    },
+    {
+      "date": "2027-01-08",
+      "type": "AFFIRMATION",
+      "subject": "softening into your friday",
+      "preview_text": "You made it through another week.",
+      "intro": "",
+      "affirmation": "You can let your guard down and welcome the comfort waiting for you this evening.",
+      "reflection": "Whatever went unfinished will still be fine. Let today wind down with gentle relief."
+    },
+    {
+      "date": "2027-01-09",
+      "type": "AFFIRMATION",
+      "subject": "embracing the simple moments",
+      "preview_text": "There is sweetness in ordinary things.",
+      "intro": "A quiet wish for today.",
+      "affirmation": "You are allowed to enjoy the small, simple comforts that bring you peace today.",
+      "reflection": "A warm drink, quiet air, or soft light can be enough. Let yourself savor them."
+    },
+    {
+      "date": "2027-01-10",
+      "type": "AFFIRMATION",
+      "subject": "letting yourself recharge fully",
+      "preview_text": "Replenishing your energy is never wasted time.",
+      "intro": "",
+      "affirmation": "You can take all the time you need to recharge without feeling guilty.",
+      "reflection": "Restoring yourself is essential, not an indulgence. Protect this quiet Sunday space."
+    },
+    {
+      "date": "2027-01-11",
+      "type": "AFFIRMATION",
+      "subject": "trusting your own rhythm",
+      "preview_text": "You do not have to match anyone else's speed.",
+      "intro": "Morning.",
+      "affirmation": "You move through your life at the pace that makes sense for you.",
+      "reflection": "Comparison only steals your peace. Walk your own path with steady confidence."
+    },
+    {
+      "date": "2027-01-12",
+      "type": "AFFIRMATION",
+      "subject": "speaking kindly to yourself",
+      "preview_text": "Let your inner voice be a gentle friend.",
+      "intro": "",
+      "affirmation": "You deserve the very same compassion and grace you so freely offer to others.",
+      "reflection": "Notice how you talk to yourself today. Choose words that soften rather than strain."
+    },
+    {
+      "date": "2027-01-13",
+      "type": "AFFIRMATION",
+      "subject": "holding your boundaries gently",
+      "preview_text": "Protecting your peace is an act of care.",
+      "intro": "A reminder for midweek.",
+      "affirmation": "You can say no with kindness and stand firmly in what protects your wellbeing.",
+      "reflection": "Your boundaries are not walls; they are healthy gates. You decide what gets let in."
+    },
+    {
+      "date": "2027-01-14",
+      "type": "AFFIRMATION",
+      "subject": "making space for curiosity",
+      "preview_text": "Notice what sparks your quiet interest today.",
+      "intro": "",
+      "affirmation": "You can meet this day with gentle wonder instead of rigid certainty.",
+      "reflection": "When you leave room for curiosity, the pressure softens. Be open to what unfolds."
+    },
+    {
+      "date": "2027-01-15",
+      "type": "AFFIRMATION",
+      "subject": "releasing the week's weight",
+      "preview_text": "Set down what you no longer need to carry.",
+      "intro": "Good morning.",
+      "affirmation": "You can leave behind the tension of this week and welcome an easy breath.",
+      "reflection": "You have carried enough over the past five days. Let your shoulders soften now."
+    },
+    {
+      "date": "2027-01-16",
+      "type": "AFFIRMATION",
+      "subject": "unrushed hours just for you",
+      "preview_text": "Savor the unstructured time of the weekend.",
+      "intro": "",
+      "affirmation": "You are free to follow your own whims and let the hours unfold without an agenda.",
+      "reflection": "Unscheduled time heals the mind. Enjoy whatever gives you a feeling of ease."
+    },
+    {
+      "date": "2027-01-17",
+      "type": "AFFIRMATION",
+      "subject": "soaking in the stillness",
+      "preview_text": "Find peace in the quiet moments.",
+      "intro": "A gentle thought for today.",
+      "affirmation": "You can find quiet relief in the peaceful pauses scattered throughout your day.",
+      "reflection": "Let the stillness nourish you. There is nowhere you urgently need to be right now."
+    },
+    {
+      "date": "2027-01-18",
+      "type": "OCCASION",
+      "subject": "walking with quiet purpose",
+      "preview_text": "Honoring fairness, hope, and compassion today.",
+      "intro": "",
+      "affirmation": "You can carry kindness and justice in your everyday choices and quiet actions.",
+      "reflection": "Small acts of compassion leave lasting echoes. Let your heart be guided by what is fair.",
+      "occasion": "Martin Luther King Jr. Day"
+    },
+    {
+      "date": "2027-01-19",
+      "type": "AFFIRMATION",
+      "subject": "allowing yourself to begin again",
+      "preview_text": "Every single moment offers a fresh start.",
+      "intro": "Good morning.",
+      "affirmation": "You can reset your perspective at any moment, whenever you feel ready.",
+      "reflection": "You are never locked into how the morning started. A fresh breath brings a fresh outlook."
+    },
+    {
+      "date": "2027-01-20",
+      "type": "AFFIRMATION",
+      "subject": "celebrating your unseen efforts",
+      "preview_text": "The quiet work you do matters deeply.",
+      "intro": "",
+      "affirmation": "You deserve credit for every quiet challenge you met with patience this week.",
+      "reflection": "Not all victories are visible to the world. Acknowledge your private strength."
+    },
+    {
+      "date": "2027-01-21",
+      "type": "AFFIRMATION",
+      "subject": "staying rooted in self-worth",
+      "preview_text": "Your value does not shift with circumstances.",
+      "intro": "A small truth for today.",
+      "affirmation": "You are fundamentally enough, regardless of what you accomplish before sunset.",
+      "reflection": "Your worth is not a score to maintain. It is an inherent part of who you are."
+    },
+    {
+      "date": "2027-01-22",
+      "type": "AFFIRMATION",
+      "subject": "welcoming the weekend horizon",
+      "preview_text": "Let relief arrive with this Friday morning.",
+      "intro": "",
+      "affirmation": "You can look back at this week with appreciation for your own endurance.",
+      "reflection": "You showed up and kept going. Now, ease is waiting to meet you."
+    },
+    {
+      "date": "2027-01-23",
+      "type": "AFFIRMATION",
+      "subject": "choosing gentle pleasures",
+      "preview_text": "Let yourself sink into simple comfort.",
+      "intro": "Good morning.",
+      "affirmation": "You are allowed to dedicate your hours to things that simply feel good and peaceful.",
+      "reflection": "Pleasure and ease do not require a justification. Let today be restorative."
+    },
+    {
+      "date": "2027-01-24",
+      "type": "AFFIRMATION",
+      "subject": "trusting what lies ahead",
+      "preview_text": "You can face tomorrow with inner calm.",
+      "intro": "",
+      "affirmation": "You have navigated every day of your life so far, and you will navigate what comes.",
+      "reflection": "Rest easy tonight knowing that you already possess the inner tools you need."
+    },
+    {
+      "date": "2027-01-25",
+      "type": "AFFIRMATION",
+      "subject": "starting with soft intention",
+      "preview_text": "Approach this week with gentle clarity.",
+      "intro": "Morning to you.",
+      "affirmation": "You can step forward into this Monday with quiet confidence and unhurried steps.",
+      "reflection": "No rush is needed. Set an intention of ease, and let everything else follow."
+    },
+    {
+      "date": "2027-01-26",
+      "type": "AFFIRMATION",
+      "subject": "letting go of comparison",
+      "preview_text": "Your timeline belongs only to you.",
+      "intro": "",
+      "affirmation": "You are blooming in your own season, exactly when and how you are meant to.",
+      "reflection": "Winter has its own purpose, just like spring. Honor where you are right now."
+    },
+    {
+      "date": "2027-01-27",
+      "type": "AFFIRMATION",
+      "subject": "protecting your mental space",
+      "preview_text": "Filter out what crowds your thoughts.",
+      "intro": "A gentle check-in.",
+      "affirmation": "You can step away from noise and give your thoughts room to breathe and settle.",
+      "reflection": "A quiet mind brings natural relief. Step back whenever the world feels too loud."
+    },
+    {
+      "date": "2027-01-28",
+      "type": "AFFIRMATION",
+      "subject": "honoring your quiet courage",
+      "preview_text": "Showing up is a quiet act of bravery.",
+      "intro": "",
+      "affirmation": "You show incredible bravery simply by showing up and trying again each day.",
+      "reflection": "Courage does not always shout. Sometimes it is the quiet choice to keep going."
+    },
+    {
+      "date": "2027-01-29",
+      "type": "AFFIRMATION",
+      "subject": "finishing the week gently",
+      "preview_text": "Allow yourself to slow down as Friday winds down.",
+      "intro": "Good morning.",
+      "affirmation": "You can ease into this Friday knowing you gave what you could, and that is plenty.",
+      "reflection": "Let the day close with soft thoughts. The weekend is here to hold you."
+    },
+    {
+      "date": "2027-01-30",
+      "type": "AFFIRMATION",
+      "subject": "lingering in the morning warmth",
+      "preview_text": "Take your time waking up today.",
+      "intro": "",
+      "affirmation": "You are allowed to move at half-speed today and let yourself just drift.",
+      "reflection": "There is immense value in an unhurried morning. Stay cozy as long as you like."
+    },
+    {
+      "date": "2027-01-31",
+      "type": "AFFIRMATION",
+      "subject": "standing grounded at month's end",
+      "preview_text": "Acknowledge how far you have walked.",
+      "intro": "A reflective note for Sunday.",
+      "affirmation": "You can look back across this month with warmth for every quiet step you took.",
+      "reflection": "You moved through January with honesty and care. Honor your steady presence."
     }
   ]
 }

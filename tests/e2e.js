@@ -341,6 +341,11 @@ const BLOCK = /googlesyndication|clarity\.ms|workers\.dev|jsdelivr|unsplash|font
             await page.check('input[name="scene"][value="rose"]', { force: true });
             await page.waitForTimeout(300);
             t.check(await page.locator('#vcPhotoRow').isVisible() && await page.locator('#vcFlip').isVisible(), 'video card: the rose has a front side and room for a photo');
+            const rose = await pixels('vcMessageSide');
+            await page.check('input[name="scene"][value="coffee"]', { force: true });
+            await page.waitForTimeout(600);
+            t.check(await page.locator('#vcPhotoRow').isVisible() && await pixels('vcMessageSide') !== rose, 'video card: the coffee card draws and has room for a photo');
+            t.check(await page.evaluate(() => document.fonts.check('60px "La Belle Aurore"') && [...document.fonts].some(f => /Belle/.test(f.family) && f.status === 'loaded')), 'video card: the coffee card has its pen handwriting');
             await page.check('input[name="scene"][value="chest"]', { force: true });
             t.check(await page.locator('#vcPhotoRow').isHidden() && await page.locator('#vcFlip').isVisible(), 'video card: the chest has a front side and no photo');
             await page.goto(`${server.base}/video-card.html?order=done`);

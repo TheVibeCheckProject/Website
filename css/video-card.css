@@ -25,6 +25,10 @@
 .vc-stage[data-scene="birthday"] canvas { filter: saturate(0.62) brightness(1.06); border-radius: 4.5%/3.2%; }
 .vc-stage[data-scene="rose"] canvas { filter: saturate(0.7) brightness(1.06); border-radius: 4.5%/3.2%; }
 .vc-stage[data-scene="bottle"] canvas { filter: brightness(0.86); border-radius: 3.5%/2.5%; }
+/* The coffee card is heavy paper: square corners, and a shadow under it */
+.vc-stage[data-scene="coffee"] .vc-card { width: 79%; top: 48%; }
+.vc-stage[data-scene="coffee"] canvas { filter: saturate(0.52) brightness(1.02); border-radius: 0; box-shadow: 0 18px 44px rgba(50, 28, 10, 0.4); }
+.vc-stage[data-scene="coffee"] #vcCoverSide { filter: brightness(1.22); }
 #vcCoverSide { transform: rotateY(180deg); }
 .vc-card.is-cover { transform: rotateY(-180deg); }
 .vc-stage.is-sample .vc-card { visibility: hidden; }
@@ -32,11 +36,11 @@
 .vc-stage-buttons button, .vc-photo button, .vc-look { background: none; border: 0; padding: 12px 4px; font: inherit; font-size: 16px; color: var(--color-primary-light); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .vc button[hidden] { display: none; }
 
-.vc-scenes { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.vc-scenes { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; }
 .vc-scenes legend, .vc-write label { display: block; font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--color-text-primary); }
 .vc-scenes label { position: relative; cursor: pointer; font-size: 15px; line-height: 1.4; color: var(--color-text-secondary); }
 .vc-scenes input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.vc-scenes img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; margin-bottom: 10px; outline: 3px solid transparent; outline-offset: 3px; }
+.vc-scenes img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; margin-bottom: 10px; outline: 3px solid transparent; outline-offset: 3px; }
 .vc-scenes input:checked + img { outline-color: var(--color-secondary); }
 .vc-scenes input:focus-visible + img { outline: 3px dashed #fff; }
 .vc-scenes strong { display: block; font-size: 17px; color: var(--color-text-primary); }
@@ -84,8 +88,8 @@
     .vc .btn-primary.vc-btn { margin-top: 12px; }
 }
 @media (max-width: 480px) {
-    .vc-scenes { gap: 14px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .vc-scenes img { aspect-ratio: 3 / 2; margin-bottom: 6px; }
+    .vc-scenes { gap: 16px 12px; }
+    .vc-scenes img { aspect-ratio: 1; margin-bottom: 8px; }
     .vc-scenes span { font-size: 0; }
     .vc-scenes strong { font-size: 15px; line-height: 1.25; }
 }

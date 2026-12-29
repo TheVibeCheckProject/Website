@@ -18,6 +18,11 @@
             message: 'Every ordinary day with you is my favorite one. Thank you for the coffee, the terrible singing, and staying. I love you.',
             starters: ['I knew it was you when', 'My favorite ordinary thing about us is', "I don't say it enough, but you make me feel"]
         },
+        coffee: {
+            design: 'coffee', to: 'Priya', from: 'Lena',
+            message: "No reason for this one. I just walked past our old coffee place and wished you were with me. Hope today is a gentle one.",
+            starters: ['No reason, I just wanted to say', 'I was having my coffee and thought of', 'You make ordinary days better, like when you']
+        },
         chest: {
             design: 'stationery', to: 'Dad', from: 'Sam',
             message: 'You never missed a game, not even the ones we lost by twenty. I saw you up there every single time. Thank you.',
@@ -41,7 +46,7 @@
     const tidy = (s) => s.replace(/\s+/g, ' ').trim();
     const size = (s) => Array.from(s).length;                          // characters as people count them
     const words = () => ({ to: tidy(fields.to.value), from: tidy(fields.from.value), message: tidy(fields.message.value) });
-    const PHOTO_SCENES = ['birthday', 'rose'];                         // as in the worker and gift.py
+    const PHOTO_SCENES = ['birthday', 'rose', 'coffee'];               // as in the worker and gift.py
     const usesPhoto = () => PHOTO_SCENES.includes(scene()) && !!photo.data;
     const hasCover = () => scene() !== 'birthday' || usesPhoto();       // without a photo the birthday card lands message up
 
@@ -64,7 +69,7 @@
                 photo: usesPhoto() ? photo.image : null, paper: art.paper, paperLight: art.paperLight, velvet: art.velvet, art: art.rose
             };
             // Accented letters live in separate font files, fetched only when they're used
-            await Promise.all(['600 60px Caveat', '700 60px Caveat', 'italic 600 60px "Cormorant Garamond"', 'italic 700 60px "Cormorant Garamond"', '600 23px Outfit']
+            await Promise.all(['60px "La Belle Aurore"', '600 60px Caveat', '700 60px Caveat', 'italic 600 60px "Cormorant Garamond"', 'italic 700 60px "Cormorant Garamond"', '600 23px Outfit']
                 .map((f) => document.fonts.load(f, c.to + c.from + c.message + 'Happy birthday,'))).catch(() => {});
             queued = false;
             const paint = (canvas, which) => GiftCards.draw(canvas.getContext('2d'), s.design, which, c);

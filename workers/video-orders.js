@@ -21,8 +21,8 @@
  */
 
 const ALLOWED_ORIGINS = ['https://thevibecheckproject.com', 'https://www.thevibecheckproject.com'];
-const SCENES = ['birthday', 'rose', 'chest', 'bottle'];
-const PHOTO_SCENES = ['birthday', 'rose'];
+const SCENES = ['birthday', 'rose', 'coffee', 'chest', 'bottle'];
+const PHOTO_SCENES = ['birthday', 'rose', 'coffee'];
 const MAX_NAME = 40, MAX_MESSAGE = 255;                 // the same limits as gift.py
 const MAX_PHOTO = 1_200_000;                            // base64 characters; the page shrinks photos to fit
 const MAX_BODY = MAX_PHOTO + 10_000;

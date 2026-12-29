@@ -1,13 +1,13 @@
 // ============================================================================
 // The cards inside a personal video card: a birthday card, a letter on gold-edged stationery (the chest), a
-// letter on old parchment (the bottle) and blush paper printed with roses (the rose). Drawing only: no Three.js, no
-// page, no network.
+// letter on old parchment (the bottle), blush paper printed with roses (the rose) and thick cotton paper
+// written in pen (the coffee). Drawing only: no Three.js, no page, no network.
 //
 // ONE FILE, TWO HOMES. The video scenes draw with it, and so does the live preview on the order page
 // (js/gift-cards.js in the Website repo is a copy), so what a buyer sees while typing is what they get. Change it
 // here, then copy it over; tests/test_gift.py fails while the two differ.
 //
-// GiftCards.draw(context, design, side, card): design 'birthday' | 'stationery' | 'parchment' | 'rose', side
+// GiftCards.draw(context, design, side, card): design 'birthday' | 'stationery' | 'parchment' | 'rose' | 'coffee', side
 // 'message' | 'cover', card {to, from, message, photo?, paper, velvet?, art?, paperLight?}. paper is the Paper006 scan.
 // art is {message, cover}: the roses printed on the rose card. paperLight is the paper scan already lifted (contrast
 // 1.5, brightness 1.18), for browsers whose canvas has no filter (Safari).
@@ -80,10 +80,10 @@ function grain(x, c, alpha) {
     x.restore();
 }
 // Handwriting at the largest size that fits a box
-function handwriting(x, text, maxW, areaH, size, leading) {
+function handwriting(x, text, maxW, areaH, size, leading, fontAt = s => `600 ${s}px "Caveat", cursive`) {
     let lines;
     for (; ; size -= 2) {
-        x.font = `600 ${size}px "Caveat", cursive`;
+        x.font = fontAt(size);
         lines = wrapLines(x, text, maxW);
         if (size <= 44 || (lines.length * size * leading <= areaH && lines.every(l => x.measureText(l).width <= maxW))) return { size, lines };
     }
@@ -491,9 +491,106 @@ function roseCover(x, c) {
 }
 
 
+// ---------------------------------------------------------------- the coffee card: thick cotton paper, for any day at all
+
+const TOMATO = '#a5301f', CREAM = '#fff1da', PEN = '#1f2a44';
+const pen = s => `${s}px "La Belle Aurore", "Caveat", cursive`;
+
+function cotton(x, c, tint, alpha) {
+    x.clearRect(0, 0, FACE_W, FACE_H); x.fillStyle = tint; x.fillRect(0, 0, FACE_W, FACE_H);
+    grain(x, c, alpha);
+}
+
+// The mark pressed into the paper: a cup in one line, its steam closing into a heart. s = the cup's width
+function cupMark(x, cx, cy, s, color) {
+    x.save(); x.translate(cx, cy); x.scale(s / 100, s / 100);
+    x.strokeStyle = color; x.lineWidth = 3.4; x.lineCap = x.lineJoin = 'round';
+    const line = path => { x.beginPath(); path(); x.stroke(); };
+    line(() => { x.moveTo(-34, 0); x.lineTo(34, 0); x.bezierCurveTo(34, 26, 20, 40, 0, 40); x.bezierCurveTo(-20, 40, -34, 26, -34, 0); x.closePath(); });
+    line(() => { x.moveTo(33, 8); x.bezierCurveTo(52, 2, 54, 26, 26, 27); });
+    line(() => { x.moveTo(-46, 49); x.bezierCurveTo(-22, 55, 22, 55, 46, 49); });
+    line(() => { x.moveTo(0, -14); x.bezierCurveTo(-7, -22, -26, -32, -21, -46); x.bezierCurveTo(-17, -56, -4, -54, 0, -43); x.bezierCurveTo(4, -54, 17, -56, 21, -46); x.bezierCurveTo(26, -32, 7, -22, 0, -14); });
+    x.restore();
+}
+
+// One line in pen: no two words sit exactly level. shown = how much of its width has been written so far
+function penLine(x, text, left, y, size, seed, shown = 1) {
+    const rnd = mulberry32(seed), space = x.measureText(' ').width, width = x.measureText(text).width;
+    x.save();
+    if (shown < 1) { const e = left - size * 0.3 + (width + size * 0.6) * shown; x.beginPath(); x.moveTo(left - size, y - size * 1.3); x.lineTo(e + size * 0.12, y - size * 1.3); x.lineTo(e - size * 0.12, y + size * 0.7); x.lineTo(left - size, y + size * 0.7); x.clip(); }
+    let at = left;
+    for (const word of text.split(' ')) {
+        x.save(); x.translate(at, y + (rnd() - 0.5) * size * 0.05); x.rotate((rnd() - 0.5) * 0.014); x.fillText(word, 0, 0); x.restore();
+        at += x.measureText(word).width + space;
+    }
+    x.restore();
+}
+
+// card.written (0 to 1): the video writes the message and then the sender's name; left out, everything is there
+function coffeeMessage(x, c) {
+    const w = FACE_W, h = FACE_H, left = 112, right = w - 104, written = c.written === undefined ? 1 : c.written;
+    cotton(x, c, '#fffcf5', 0.30);
+    cupMark(x, w / 2, 176, 118, TOMATO);
+    x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = PEN;
+    const hello = c.to + ',', ns = fitFont(x, hello, right - left, pen, 132, 40), nameY = 400;
+    penLine(x, hello, left, nameY, ns, 3);
+    const top = nameY + 56, foot = h - 240, areaH = foot - top, leading = 1.34;
+    let { size, lines } = handwriting(x, c.message, right - left, areaH, c.message.length < 40 ? 108 : 92, leading, pen);
+    lines = evenLines(x, c.message, right - left, lines);
+    const lh = size * leading, spare = Math.max(0, areaH - lines.length * lh), first = top + Math.min(spare * 0.30, 90) + size * 1.02;
+    const widths = lines.map(l => x.measureText(l).width);
+    x.font = pen(100); const ss = Math.max(34, Math.min(118, 118 * (w - 330) / Math.max(w - 330, x.measureText(c.from).width * 1.18)));
+    x.font = pen(ss); widths.push(x.measureText(c.from).width);
+    let ink = written * widths.reduce((a, b) => a + b, 0);
+    const share = i => { const v = clampUnit(ink / widths[i]); ink -= widths[i]; return v; };
+    x.font = pen(size);
+    lines.forEach((l, i) => { const v = share(i); if (v > 0) penLine(x, l, left, first + i * lh, size, 11 + i, v); });
+    x.font = pen(ss);
+    const v = share(lines.length);
+    if (v > 0) penLine(x, c.from, right - widths[lines.length], Math.min(h - 118, first + (lines.length - 1) * lh + lh * 0.7 + ss * 1.15), ss, 5, v);
+}
+const clampUnit = u => Math.min(1, Math.max(0, u));
+
+function coffeeCover(x, c) {
+    const w = FACE_W, h = FACE_H, photo = c.photo;
+    cotton(x, c, TOMATO, 0.42);
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = CREAM;
+    if (photo) {
+        // The photo set into the red card, with a cream line around it like a mount
+        const px = 74, pw = w - 148, ph = h - 372, s = Math.max(pw / photo.naturalWidth, ph / photo.naturalHeight), dw = photo.naturalWidth * s, dh = photo.naturalHeight * s;
+        x.fillStyle = CREAM; x.fillRect(px - 14, px - 14, pw + 28, ph + 28);
+        x.save(); x.beginPath(); x.rect(px, px, pw, ph); x.clip();
+        x.drawImage(photo, px + (pw - dw) / 2, px + (ph - dh) * 0.4, dw, dh);   // a little high: faces sit in the upper half
+        x.restore();
+        const line = 'For ' + c.to; fitFont(x, line, w - 180, pen, 132, 40); x.fillText(line, w / 2, h - 112);
+        return;
+    }
+    cupMark(x, w / 2, 440, 290, CREAM);
+    const { base, size: ns } = coverName(x, c.to, w - 190, 730, pen, 236);
+    const sign = 'from ' + c.from; fitFont(x, sign, w - 220, pen, 76, 34);
+    x.globalAlpha = 0.86; x.fillText(sign, w / 2, Math.min(base + 96 + ns * 0.52, h - 110)); x.globalAlpha = 1;
+}
+
+// How far the press pushed in: light is the paper's face, dark is a dent. Only the video needs it, for its light
+function coffeeRelief(side) {
+    return (x, c) => {
+        x.fillStyle = '#c8c8c8'; x.fillRect(0, 0, FACE_W, FACE_H);
+        x.save(); x.globalAlpha = 0.55; x.filter = 'grayscale(1) contrast(5)';
+        for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) x.drawImage(c.paper, i * FACE_W / 2, j * FACE_H / 2, FACE_W / 2, FACE_H / 2);
+        x.restore();
+        x.save(); x.filter = 'blur(1.2px)';
+        if (side === 'message') cupMark(x, FACE_W / 2, 176, 118, '#202020');
+        else if (c.photo) { x.fillStyle = '#707070'; x.fillRect(60, 60, FACE_W - 120, FACE_H - 344); }
+        else cupMark(x, FACE_W / 2, 440, 290, '#202020');
+        x.restore();
+    };
+}
+
+
 const DRAW = {
     birthday: { message: birthdayMessage, cover: birthdayCover },
     rose: { message: roseMessage, cover: roseCover },
+    coffee: { message: coffeeMessage, cover: coffeeCover, messageRelief: coffeeRelief('message'), coverRelief: coffeeRelief('cover') },
     stationery: { message: (x, c) => letterMessage(x, c, false), cover: stationeryCover },
     parchment: { message: (x, c) => letterMessage(x, c, true), cover: parchmentCover },
 };

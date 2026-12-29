@@ -1,4 +1,6 @@
 /* video-card.html: the personal video card (paid). The stage is the memorable part; everything else stays quiet. */
+/* The coffee card's pen (La Belle Aurore, SIL Open Font License). Fetched only when that card is drawn */
+@font-face { font-family: 'La Belle Aurore'; src: url('../assets/fonts/la-belle-aurore.woff2') format('woff2'); font-display: swap; }
 .vc { max-width: 1120px; margin: 0 auto; padding: 120px 24px 80px; }
 .vc section { padding: 0; }
 .vc h1, .vc h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }

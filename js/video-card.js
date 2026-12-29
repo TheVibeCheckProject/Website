@@ -13,6 +13,11 @@
             message: "Another year of you making everyone around you laugh. I'm so lucky I get to be one of them. Cake at mine on Saturday, no excuses.",
             starters: ["Another year of you, and I'm so glad. My favorite thing about you is", "Happy birthday to the person who always", "I hope today feels as good as you make everyone else feel. Remember when we"]
         },
+        rose: {
+            design: 'rose', to: 'Alex', from: 'Jamie',
+            message: 'Every ordinary day with you is my favorite one. Thank you for the coffee, the terrible singing, and staying. I love you.',
+            starters: ['I knew it was you when', 'My favorite ordinary thing about us is', "I don't say it enough, but you make me feel"]
+        },
         chest: {
             design: 'stationery', to: 'Dad', from: 'Sam',
             message: 'You never missed a game, not even the ones we lost by twenty. I saw you up there every single time. Thank you.',
@@ -36,7 +41,8 @@
     const tidy = (s) => s.replace(/\s+/g, ' ').trim();
     const size = (s) => Array.from(s).length;                          // characters as people count them
     const words = () => ({ to: tidy(fields.to.value), from: tidy(fields.from.value), message: tidy(fields.message.value) });
-    const usesPhoto = () => scene() === 'birthday' && !!photo.data;
+    const PHOTO_SCENES = ['birthday', 'rose'];                         // as in the worker and gift.py
+    const usesPhoto = () => PHOTO_SCENES.includes(scene()) && !!photo.data;
     const hasCover = () => scene() !== 'birthday' || usesPhoto();       // without a photo the birthday card lands message up
 
     // ---------------------------------------------------------------- the live card
@@ -55,7 +61,7 @@
             const s = SCENES[scene()], w = words();
             const c = {
                 to: w.to || s.to, from: w.from || s.from, message: w.message || s.message,
-                photo: usesPhoto() ? photo.image : null, paper: art.paper, paperLight: art.paperLight, velvet: art.velvet
+                photo: usesPhoto() ? photo.image : null, paper: art.paper, paperLight: art.paperLight, velvet: art.velvet, art: art.rose
             };
             // Accented letters live in separate font files, fetched only when they're used
             await Promise.all(['600 60px Caveat', '700 60px Caveat', 'italic 600 60px "Cormorant Garamond"', 'italic 700 60px "Cormorant Garamond"', '600 23px Outfit']
@@ -92,7 +98,7 @@
     function sceneChanged() {
         stage.dataset.scene = scene();
         $('vcSet').src = 'assets/video-card/scene-' + scene() + '.webp';
-        $('vcPhotoRow').hidden = scene() !== 'birthday';
+        $('vcPhotoRow').hidden = !PHOTO_SCENES.includes(scene());
         const s = SCENES[scene()];
         fields.to.placeholder = s.to;
         fields.from.placeholder = s.from;
@@ -259,8 +265,8 @@
 
     sceneChanged();
     changed();
-    Promise.all(['paper', 'paper-light', 'velvet'].map((n) => picture('assets/video-card/' + n + '.webp'))).then(([paper, paperLight, velvet]) => {
-        art = { paper, paperLight, velvet };
+    Promise.all(['paper', 'paper-light', 'velvet', 'rose-message', 'rose-cover'].map((n) => picture('assets/video-card/' + n + '.webp'))).then(([paper, paperLight, velvet, message, cover]) => {
+        art = { paper, paperLight, velvet, rose: { message, cover } };
         draw();
     }).catch(() => { card.hidden = true; });                            // the form still works without a preview
 }());

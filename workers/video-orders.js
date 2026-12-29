@@ -21,8 +21,8 @@
  */
 
 const ALLOWED_ORIGINS = ['https://thevibecheckproject.com', 'https://www.thevibecheckproject.com'];
-const SCENES = ['birthday', 'chest', 'bottle'];
-const PHOTO_SCENES = ['birthday'];
+const SCENES = ['birthday', 'rose', 'chest', 'bottle'];
+const PHOTO_SCENES = ['birthday', 'rose'];
 const MAX_NAME = 40, MAX_MESSAGE = 255;                 // the same limits as gift.py
 const MAX_PHOTO = 1_200_000;                            // base64 characters; the page shrinks photos to fit
 const MAX_BODY = MAX_PHOTO + 10_000;
@@ -86,7 +86,7 @@ export function checkOrder(body) {
     if (length(order.to) > MAX_NAME || length(order.from) > MAX_NAME) return { error: `Names can be up to ${MAX_NAME} characters.` };
     if (length(order.message) > MAX_MESSAGE) return { error: `Your message can be up to ${MAX_MESSAGE} characters.` };
     if (body.photo) {
-        if (!PHOTO_SCENES.includes(order.scene)) return { error: 'Only the birthday scene has room for a photo.' };
+        if (!PHOTO_SCENES.includes(order.scene)) return { error: 'That scene has no room for a photo. Birthday and rose do.' };
         // A JPEG made by the page itself: "/9j/" is how every JPEG starts in base64
         if (typeof body.photo !== 'string' || body.photo.length > MAX_PHOTO || !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(body.photo)) {
             return { error: "That photo couldn't be used. Try a different one." };

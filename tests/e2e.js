@@ -338,7 +338,10 @@ const BLOCK = /googlesyndication|clarity\.ms|workers\.dev|jsdelivr|unsplash|font
             t.check(/^\/9j\//.test(sent.photo) && sent.photo.length < 1200000, 'video card: the photo is sent as a small JPEG');
             await page.goto(`${server.base}/video-card.html`);
             t.check(await page.inputValue('#vcTo') === 'Zoë', 'video card: the words are still there after coming back from payment');
-            await page.click('.vc-scenes label:nth-of-type(2)');
+            await page.check('input[name="scene"][value="rose"]', { force: true });
+            await page.waitForTimeout(300);
+            t.check(await page.locator('#vcPhotoRow').isVisible() && await page.locator('#vcFlip').isVisible(), 'video card: the rose has a front side and room for a photo');
+            await page.check('input[name="scene"][value="chest"]', { force: true });
             t.check(await page.locator('#vcPhotoRow').isHidden() && await page.locator('#vcFlip').isVisible(), 'video card: the chest has a front side and no photo');
             await page.goto(`${server.base}/video-card.html?order=done`);
             t.check(await page.locator('#vcDone').isVisible() && await page.locator('#vcForm').isHidden(), 'video card: thank-you after paying');

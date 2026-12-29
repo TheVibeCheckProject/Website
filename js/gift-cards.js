@@ -1,14 +1,16 @@
 // ============================================================================
-// The cards inside a personal video card: a birthday card, a letter on gold-edged stationery (the chest) and a
-// letter on old parchment (the bottle). Drawing only: no Three.js, no page, no network.
+// The cards inside a personal video card: a birthday card, a letter on gold-edged stationery (the chest), a
+// letter on old parchment (the bottle) and blush paper printed with roses (the rose). Drawing only: no Three.js, no
+// page, no network.
 //
 // ONE FILE, TWO HOMES. The video scenes draw with it, and so does the live preview on the order page
 // (js/gift-cards.js in the Website repo is a copy), so what a buyer sees while typing is what they get. Change it
 // here, then copy it over; tests/test_gift.py fails while the two differ.
 //
-// GiftCards.draw(context, design, side, card): design 'birthday' | 'stationery' | 'parchment', side 'message' | 'cover',
-// card {to, from, message, photo?, paper, velvet?, paperLight?}. paper is the Paper006 scan. paperLight is the same scan
-// already lifted (contrast 1.5, brightness 1.18), for browsers whose canvas has no filter (Safari).
+// GiftCards.draw(context, design, side, card): design 'birthday' | 'stationery' | 'parchment' | 'rose', side
+// 'message' | 'cover', card {to, from, message, photo?, paper, velvet?, art?, paperLight?}. paper is the Paper006 scan.
+// art is {message, cover}: the roses printed on the rose card. paperLight is the paper scan already lifted (contrast
+// 1.5, brightness 1.18), for browsers whose canvas has no filter (Safari).
 // fitFont, wrapLines, coverRect, goldGradient and foilFrame match card_art.js, which the TikTok scenes load alone.
 // ============================================================================
 const GiftCards = (() => {
@@ -87,6 +89,13 @@ function handwriting(x, text, maxW, areaH, size, leading) {
     }
 }
 
+// The same number of lines, broken at the narrowest width that keeps it: no single word left over at the end
+function evenLines(x, text, maxW, lines) {
+    if (lines.length < 2) return lines;
+    let lo = maxW * 0.4, hi = maxW;
+    for (let k = 0; k < 18; k++) { const mid = (lo + hi) / 2; if (wrapLines(x, text, mid).length > lines.length) lo = mid; else hi = mid; }
+    return wrapLines(x, text, hi);
+}
 
 // ---------------------------------------------------------------- letters: stationery and parchment
 
@@ -372,11 +381,7 @@ function birthdayMessage(x, c) {
     const maxW = w - 236, areaTop = nameY + 34 + ns * 0.16, areaH = h - 300 - areaTop;
     let { size, lines } = handwriting(x, c.message, maxW, areaH, 88, 1.1);
     const n = lines.length;
-    if (n > 1) {
-        let lo = maxW * 0.4, hi = maxW;
-        for (let k = 0; k < 18; k++) { const mid = (lo + hi) / 2; if (wrapLines(x, c.message, mid).length > n) lo = mid; else hi = mid; }
-        lines = wrapLines(x, c.message, hi);
-    }
+    lines = evenLines(x, c.message, maxW, lines);
     x.fillStyle = TEXT_INK;
     const lh = size * 1.1, first = areaTop + (areaH - n * lh) / 2 + size * 0.78;
     lines.forEach((l, i) => x.fillText(l, w / 2, first + i * lh));
@@ -413,8 +418,82 @@ function birthdayCover(x, c) {
 }
 
 
+// ---------------------------------------------------------------- the rose card (its roses are the scene's own, photographed)
+
+const WINE = '#8f1230', WINE_INK = '#3a1420';
+
+function blushStock(x, c) {
+    const w = FACE_W, h = FACE_H, g = x.createLinearGradient(0, 0, w * 0.7, h);
+    x.clearRect(0, 0, w, h);
+    g.addColorStop(0, '#fff1f5'); g.addColorStop(0.55, '#ffe4eb'); g.addColorStop(1, '#fbd3dd');      // pinker than it prints: the scan is warm
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    grain(x, c, 0.24);
+}
+
+function roseLine(x, inset, line, rad) {
+    const g = x.createLinearGradient(0, 0, FACE_W, FACE_H);
+    ['#b9745f', '#e3b19c', '#a9604f', '#dca590', '#b06a58'].forEach((col, i) => g.addColorStop(i / 4, col));
+    x.strokeStyle = g; x.lineWidth = line;
+    x.beginPath(); x.roundRect(inset, inset, FACE_W - inset * 2, FACE_H - inset * 2, rad); x.stroke();
+}
+
+function roseMessage(x, c) {
+    const w = FACE_W, h = FACE_H, left = 112;
+    blushStock(x, c); roseLine(x, 40, 3.5, 62); roseLine(x, 51, 1.3, 52);
+    x.drawImage(c.art.message, 0, 0, w, h);
+    // The name and the buyer's words, set as one block between the roses in the two corners
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    const maxW = w - left * 2, hello = c.to + ',', ns = fitFont(x, hello, maxW, s => `italic 700 ${s}px "Cormorant Garamond", Georgia, serif`, 160, 46);
+    const top = 262, foot = h - 396, gap = 34 + ns * 0.18, room = foot - top - ns * 0.72 - gap;
+    let { size, lines } = handwriting(x, c.message, maxW, room, c.message.length < 40 ? 124 : 98, 1.1);
+    lines = evenLines(x, c.message, maxW, lines);
+    const lh = size * 1.1, free = room - lines.length * lh, nameY = top + ns * 0.72 + Math.max(0, free) * 0.42;
+    x.font = `italic 700 ${ns}px "Cormorant Garamond", Georgia, serif`; x.fillStyle = WINE; x.fillText(hello, left, nameY);
+    x.font = `600 ${size}px "Caveat", cursive`; x.fillStyle = WINE_INK;
+    lines.forEach((l, i) => x.fillText(l, left, nameY + gap + size * 0.8 + i * lh));
+    // Signed on the right, across from the roses
+    x.textAlign = 'right'; x.fillStyle = WINE;
+    const ss = fitFont(x, c.from, w - 520, s => `600 ${s}px "Caveat", cursive`, 96, 34), end = w - left - 52, sy = h - 212;
+    x.fillText(c.from, end, sy);
+    heart(x, end + 36, sy - ss * 0.24, 19);
+    x.font = '600 23px "Outfit", sans-serif'; x.fillStyle = 'rgba(80,36,48,0.6)';
+    x.fillText('thevibecheckproject.com', w - left + 8, h - 98);
+}
+
+function roseCover(x, c) {
+    const w = FACE_W, h = FACE_H, photo = c.photo;
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    if (photo) {
+        blushStock(x, c);
+        const px = 58, pw = w - 116, ph = h - 300, s = Math.max(pw / photo.naturalWidth, ph / photo.naturalHeight), dw = photo.naturalWidth * s, dh = photo.naturalHeight * s;
+        x.save(); x.beginPath(); x.roundRect(px, px, pw, ph, 14); x.clip();
+        x.drawImage(photo, px + (pw - dw) / 2, px + (ph - dh) * 0.4, dw, dh);   // a little high: faces sit in the upper half
+        x.restore();
+        const line = 'For ' + c.to;
+        fitFont(x, line, w - 130, s2 => `italic 700 ${s2}px "Cormorant Garamond", Georgia, serif`, 122, 44);
+        x.fillStyle = WINE; x.fillText(line, w / 2, h - 108);
+        return;
+    }
+    x.clearRect(0, 0, w, h);
+    const g = x.createRadialGradient(w / 2, h * 0.42, 80, w / 2, h * 0.5, h * 0.72);
+    g.addColorStop(0, '#6b1027'); g.addColorStop(0.55, '#4a0a1b'); g.addColorStop(1, '#2a0510');
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    grain(x, c, 0.5); foilFrame(x);
+    x.drawImage(c.art.cover, 0, 0, w, h);
+    x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 12; x.shadowOffsetY = 3;
+    x.fillStyle = '#f6ddd0'; x.font = 'italic 600 66px "Cormorant Garamond", Georgia, serif'; x.fillText('for', w / 2, h * 0.695);
+    const { base } = coverName(x, c.to, w - 190, h * 0.70, s => `italic 700 ${s}px "Cormorant Garamond", Georgia, serif`, 190,
+        (y, s) => goldGradient(x, w * 0.16, y - s, w * 0.84, y + 20));
+    const sign = 'from ' + c.from;
+    fitFont(x, sign, w - 240, s => `600 ${s}px "Caveat", cursive`, 70, 36);
+    x.fillStyle = '#f9e8e0'; x.fillText(sign, w / 2, Math.min(base + 112, h - 92));
+    x.shadowBlur = 0; x.shadowOffsetY = 0; x.shadowColor = 'transparent';
+}
+
+
 const DRAW = {
     birthday: { message: birthdayMessage, cover: birthdayCover },
+    rose: { message: roseMessage, cover: roseCover },
     stationery: { message: (x, c) => letterMessage(x, c, false), cover: stationeryCover },
     parchment: { message: (x, c) => letterMessage(x, c, true), cover: parchmentCover },
 };

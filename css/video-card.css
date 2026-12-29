@@ -1,6 +1,10 @@
 /* video-card.html: the personal video card (paid). The stage is the memorable part; everything else stays quiet. */
-/* The coffee card's pen (La Belle Aurore, SIL Open Font License). Fetched only when that card is drawn */
+/* Each card's own pen (all SIL Open Font License). A browser fetches one only when its card is drawn */
 @font-face { font-family: 'La Belle Aurore'; src: url('../assets/fonts/la-belle-aurore.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Nothing You Could Do'; src: url('../assets/fonts/nothing-you-could-do.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Allison'; src: url('../assets/fonts/allison.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Licorice'; src: url('../assets/fonts/licorice.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Pinyon Script'; src: url('../assets/fonts/pinyon-script.woff2') format('woff2'); font-display: swap; }
 .vc { max-width: 1120px; margin: 0 auto; padding: 120px 24px 80px; }
 .vc section { padding: 0; }
 .vc h1, .vc h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
@@ -20,17 +24,19 @@
 .vc-set, .vc-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vc-stage video[hidden] { display: none; }
 .vc-card { position: absolute; left: 50%; top: 50%; width: 74%; aspect-ratio: 1024 / 1453; translate: -50% -50%; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.3, 0.1, 0.2, 1); }
-.vc-stage:is([data-scene="birthday"], [data-scene="rose"]) .vc-card { width: 79%; top: 46.5%; }
+.vc-stage:is([data-scene="birthday"], [data-scene="rose"], [data-scene="coffee"]) .vc-card { width: 79%; top: 47%; }
 .vc-stage[data-scene="bottle"] .vc-card { width: 82%; }
-.vc-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10%/7%; }
-/* The filters match the light each card stands in in its video (measured against frames of the samples) */
-.vc-stage[data-scene="birthday"] canvas { filter: saturate(0.62) brightness(1.06); border-radius: 4.5%/3.2%; }
-.vc-stage[data-scene="rose"] canvas { filter: saturate(0.7) brightness(1.06); border-radius: 4.5%/3.2%; }
-.vc-stage[data-scene="bottle"] canvas { filter: brightness(0.86); border-radius: 3.5%/2.5%; }
-/* The coffee card is heavy paper: square corners, and a shadow under it */
-.vc-stage[data-scene="coffee"] .vc-card { width: 79%; top: 48%; }
-.vc-stage[data-scene="coffee"] canvas { filter: saturate(0.52) brightness(1.02); border-radius: 0; box-shadow: 0 18px 44px rgba(50, 28, 10, 0.4); }
+/* Heavy paper: square corners, and a shadow under it */
+.vc-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); }
+/* The filters match the light each card stands in in its video, with the paper's tint from js/video-card.js (measured against frames of the samples) */
+.vc-stage[data-scene="birthday"] canvas { filter: brightness(1.025); }
+.vc-stage[data-scene="rose"] canvas { filter: brightness(1.05); }
+.vc-stage[data-scene="coffee"] canvas { filter: brightness(1.075); box-shadow: 0 18px 44px rgba(50, 28, 10, 0.4); }
 .vc-stage[data-scene="coffee"] #vcCoverSide { filter: brightness(1.22); }
+.vc-stage[data-scene="chest"] canvas { filter: brightness(0.99); }
+.vc-stage[data-scene="rose"] #vcCoverSide { filter: brightness(1.2); }
+.vc-stage[data-scene="chest"] #vcCoverSide { filter: brightness(1.45); }
+.vc-stage[data-scene="bottle"] canvas { filter: brightness(0.86); border-radius: 3.5%/2.5%; }
 #vcCoverSide { transform: rotateY(180deg); }
 .vc-card.is-cover { transform: rotateY(-180deg); }
 .vc-stage.is-sample .vc-card { visibility: hidden; }

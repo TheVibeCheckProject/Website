@@ -9,27 +9,27 @@
     const PAY_NOTE = document.getElementById('vcNote').textContent;
     const SCENES = {
         birthday: {
-            design: 'birthday', to: 'Maya', from: 'Jo',
+            design: 'birthday', light: '#eff6ff', pen: 'Nothing You Could Do', to: 'Maya', from: 'Jo',
             message: "Another year of you making everyone around you laugh. I'm so lucky I get to be one of them. Cake at mine on Saturday, no excuses.",
             starters: ["Another year of you, and I'm so glad. My favorite thing about you is", "Happy birthday to the person who always", "I hope today feels as good as you make everyone else feel. Remember when we"]
         },
         rose: {
-            design: 'rose', to: 'Alex', from: 'Jamie',
+            design: 'rose', light: '#eaf7ff', pen: 'Allison', to: 'Alex', from: 'Jamie',
             message: 'Every ordinary day with you is my favorite one. Thank you for the coffee, the terrible singing, and staying. I love you.',
             starters: ['I knew it was you when', 'My favorite ordinary thing about us is', "I don't say it enough, but you make me feel"]
         },
         coffee: {
-            design: 'coffee', to: 'Priya', from: 'Lena',
+            design: 'coffee', light: '#e4f0ff', pen: 'La Belle Aurore', to: 'Priya', from: 'Lena',
             message: "No reason for this one. I just walked past our old coffee place and wished you were with me. Hope today is a gentle one.",
             starters: ['No reason, I just wanted to say', 'I was having my coffee and thought of', 'You make ordinary days better, like when you']
         },
         chest: {
-            design: 'stationery', to: 'Dad', from: 'Sam',
+            design: 'stationery', light: '#e6efff', pen: 'Licorice', to: 'Dad', from: 'Sam',
             message: 'You never missed a game, not even the ones we lost by twenty. I saw you up there every single time. Thank you.',
             starters: ["I don't say this enough, but", 'I still think about the time you', "I'm proud of you for"]
         },
         bottle: {
-            design: 'parchment', to: 'Rosa', from: 'Ellie',
+            design: 'parchment', pen: 'Pinyon Script', to: 'Rosa', from: 'Ellie',
             message: "Three states away and you still know when I need a call. I miss our porch nights. Save me the good chair, I'm coming in May.",
             starters: ["It's been too long. I was thinking about", 'You crossed my mind today because', "I know this week has been hard. You don't have to"]
         }
@@ -66,14 +66,18 @@
             const s = SCENES[scene()], w = words();
             const c = {
                 to: w.to || s.to, from: w.from || s.from, message: w.message || s.message,
-                photo: usesPhoto() ? photo.image : null, paper: art.paper, paperLight: art.paperLight, velvet: art.velvet, art: art.rose
+                photo: usesPhoto() ? photo.image : null, paper: art.paper, paperLight: art.paperLight, art: art.rose
             };
             // Accented letters live in separate font files, fetched only when they're used
-            await Promise.all(['60px "La Belle Aurore"', '600 60px Caveat', '700 60px Caveat', 'italic 600 60px "Cormorant Garamond"', 'italic 700 60px "Cormorant Garamond"', '600 23px Outfit']
+            await Promise.all([`60px "${s.pen}"`, '600 60px Caveat', 'italic 600 60px "Cormorant Garamond"', 'italic 700 60px "Cormorant Garamond"']
                 .map((f) => document.fonts.load(f, c.to + c.from + c.message + 'Happy birthday,'))).catch(() => {});
             queued = false;
             const paint = (canvas, which) => GiftCards.draw(canvas.getContext('2d'), s.design, which, c);
             paint($('vcMessageSide'), 'message');
+            if (s.light) {                                              // the scene's light on the paper, measured against its video
+                const x = $('vcMessageSide').getContext('2d');
+                x.save(); x.globalCompositeOperation = 'multiply'; x.fillStyle = s.light; x.fillRect(0, 0, GiftCards.W, GiftCards.H); x.restore();
+            }
             if (hasCover()) paint($('vcCoverSide'), 'cover');
         });
     }
@@ -270,8 +274,8 @@
 
     sceneChanged();
     changed();
-    Promise.all(['paper', 'paper-light', 'velvet', 'rose-message', 'rose-cover'].map((n) => picture('assets/video-card/' + n + '.webp'))).then(([paper, paperLight, velvet, message, cover]) => {
-        art = { paper, paperLight, velvet, rose: { message, cover } };
+    Promise.all(['paper', 'paper-light', 'rose-head', 'rose-stem'].map((n) => picture('assets/video-card/' + n + '.webp'))).then(([paper, paperLight, head, stem]) => {
+        art = { paper, paperLight, rose: { head, stem } };
         draw();
     }).catch(() => { card.hidden = true; });                            // the form still works without a preview
 }());

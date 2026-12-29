@@ -294,6 +294,57 @@ const BLOCK = /googlesyndication|clarity\.ms|workers\.dev|jsdelivr|unsplash|font
             t.check(await page.evaluate(() => document.getElementById('faq-recipient-app').classList.contains('active')), 'FAQ item opens');
             await ctx.close();
         }
+
+        // 8. Video card: live preview, the form's checks, and the order handed to Stripe (order service and Stripe mocked)
+        {
+            const ctx = await newContext({ viewport: { width: 1280, height: 860 } });
+            let sent = null, posts = 0;
+            await ctx.route('**vibe-orders**', r => {
+                posts++;
+                sent = r.request().postDataJSON();
+                return r.fulfill({ json: { id: 'A'.repeat(22) }, headers: { 'Access-Control-Allow-Origin': '*' } });
+            });
+            await ctx.route('https://buy.stripe.com/**', r => r.fulfill({ contentType: 'text/html', body: 'stripe' }));
+            const page = await ctx.newPage();
+            const errors = trackErrors(page);
+            const pixels = (id) => page.evaluate(i => { const c = document.getElementById(i); return c.toDataURL('image/jpeg', 0.5).length; }, id);
+            await page.goto(`${server.base}/video-card.html`);
+            await page.waitForFunction(() => { const c = document.getElementById('vcMessageSide'); return c.getContext('2d').getImageData(500, 700, 1, 1).data[3] > 0; }, null, { timeout: 8000 });
+            const before = await pixels('vcMessageSide');
+            t.check(await page.locator('#vcFlip').isHidden(), 'video card: no front side on a birthday card without a photo');
+            await page.click('#vcOrder');
+            t.check(/Add the name/.test(await page.textContent('#vcNote')) && await page.evaluate(() => document.activeElement.id) === 'vcTo', 'video card: a missing name is pointed out');
+            await page.fill('#vcTo', 'Zoë');
+            await page.fill('#vcFrom', 'Sam');
+            await page.fill('#vcMessage', '❤️'.repeat(1) + 'x'.repeat(260));
+            await page.click('#vcOrder');
+            t.check(/too long/.test(await page.textContent('#vcNote')), 'video card: a message that is too long is refused');
+            await page.fill('#vcMessage', 'You kept every\nticket stub.');
+            await page.waitForTimeout(500);
+            t.check(await pixels('vcMessageSide') !== before, 'video card: the preview shows what is typed');
+            // A photo is shrunk on the page and shown on the card's other side
+            const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 2600; c.height = 1800; const x = c.getContext('2d'); x.fillStyle = '#39c'; x.fillRect(0, 0, 2600, 1800); return c.toDataURL('image/png').split(',')[1]; });
+            await page.setInputFiles('#vcPhoto', { name: 'us.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+            await page.waitForFunction(() => document.getElementById('vcCard').classList.contains('is-cover'), null, { timeout: 5000 });
+            if (await page.getAttribute('#vcForm', 'data-link') === '') {
+                await page.click('#vcOrder');
+                t.check(posts === 0 && /aren't open/.test(await page.textContent('#vcNote')), 'video card: nothing is saved while orders are closed');
+            }
+            await page.evaluate(() => { document.getElementById('vcForm').dataset.link = 'https://buy.stripe.com/test_x'; });
+            await page.click('#vcOrder');
+            await page.waitForURL('https://buy.stripe.com/**');
+            t.check(new URL(page.url()).searchParams.get('client_reference_id') === 'A'.repeat(22), 'video card: Stripe gets the saved order id', page.url());
+            t.check(sent.scene === 'birthday' && sent.to === 'Zoë' && sent.message === 'You kept every ticket stub.', 'video card: the order is what was typed');
+            t.check(/^\/9j\//.test(sent.photo) && sent.photo.length < 1200000, 'video card: the photo is sent as a small JPEG');
+            await page.goto(`${server.base}/video-card.html`);
+            t.check(await page.inputValue('#vcTo') === 'Zoë', 'video card: the words are still there after coming back from payment');
+            await page.click('.vc-scenes label:nth-of-type(2)');
+            t.check(await page.locator('#vcPhotoRow').isHidden() && await page.locator('#vcFlip').isVisible(), 'video card: the chest has a front side and no photo');
+            await page.goto(`${server.base}/video-card.html?order=done`);
+            t.check(await page.locator('#vcDone').isVisible() && await page.locator('#vcForm').isHidden(), 'video card: thank-you after paying');
+            t.check(errors.length === 0, 'video card: no script errors', errors.join(' | '));
+            await ctx.close();
+        }
     } catch (e) {
         t.check(false, 'test run crashed', e.message);
     } finally {

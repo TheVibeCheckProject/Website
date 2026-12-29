@@ -24,7 +24,17 @@ function shareUrl(email) {
     return `${SITE}/send-card.html?${q.toString()}`;
 }
 
-function renderEmail(email) {
+// One line about the personal video card, on Sundays only: people signed up for daily vibes, not daily ads.
+// Turn it on when video-card.html takes orders (its Stripe links are set), never before.
+const VIDEO_CARD_OPEN = false;
+
+function videoCardLine(email, open = VIDEO_CARD_OPEN) {
+    if (!open || new Date(email.date + 'T12:00:00Z').getUTCDay() !== 0) return '';
+    const url = `${SITE}/video-card.html?utm_source=mailerlite&utm_medium=email&utm_campaign=video_card`;
+    return `<p style="margin:20px 0 0;color:${C.muted};">P.S. Know someone with a birthday coming up? We can make them a <a href="${esc(url)}" style="color:${C.gold};">short film with their name and your words</a> for $9.99.</p>`;
+}
+
+function renderEmail(email, { videoCardOpen = VIDEO_CARD_OPEN } = {}) {
     const p = (text, style = '') => `<p style="margin:0 0 16px;${style}">${esc(text)}</p>`;
     return `<!DOCTYPE html>
 <html lang="en">
@@ -63,6 +73,7 @@ ${p(email.reflection)}
 </td></tr>
 <tr><td style="padding:0 8px 32px;">
 <p style="margin:0;">With warmth,<br><span style="color:${C.gold};font-weight:700;">The Vibe Check Project</span></p>
+${videoCardLine(email, videoCardOpen)}
 </td></tr>
 <tr><td style="padding:20px 8px 0;border-top:1px solid ${C.rule};font-size:13px;line-height:1.5;color:${C.muted};">
 <p style="margin:0 0 8px;">You're getting this because you signed up for daily vibes at <a href="${SITE}" style="color:${C.muted};">thevibecheckproject.com</a>.</p>
@@ -111,4 +122,4 @@ function checkEmail(email) {
     return problems;
 }
 
-module.exports = { renderEmail, checkEmail, shareUrl };
+module.exports = { renderEmail, checkEmail, shareUrl, VIDEO_CARD_OPEN };

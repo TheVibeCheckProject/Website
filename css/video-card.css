@@ -1,0 +1,90 @@
+/* video-card.html: the personal video card (paid). The stage is the memorable part; everything else stays quiet. */
+.vc { max-width: 1120px; margin: 0 auto; padding: 120px 24px 80px; }
+.vc section { padding: 0; }
+.vc h1, .vc h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+.vc h1 { font-size: clamp(42px, 6vw, 68px); line-height: 1.02; margin-bottom: 20px; text-wrap: balance; }
+.vc a { color: var(--color-primary-light); }
+.vc-head { max-width: 700px; margin-bottom: 48px; }
+.vc-head p { font-size: 19px; line-height: 1.55; color: var(--color-text-secondary); }
+.vc-head strong { color: var(--color-secondary); white-space: nowrap; }
+
+.vc-make { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-rows: auto 1fr; column-gap: 72px; row-gap: 36px; align-items: start; }
+.vc-stage-col { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 92px; }
+.vc-stage-col, .vc-stage { width: 100%; }
+.vc-stage-col { max-width: calc((100vh - 170px) * 9 / 16); min-width: 300px; justify-self: end; }
+
+/* The stage: the video's own set, with the buyer's card standing where it lands */
+.vc-stage { position: relative; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #07050b; perspective: 1400px; }
+.vc-set, .vc-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vc-stage video[hidden] { display: none; }
+.vc-card { position: absolute; left: 50%; top: 50%; width: 74%; aspect-ratio: 1024 / 1453; translate: -50% -50%; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.3, 0.1, 0.2, 1); }
+.vc-stage[data-scene="birthday"] .vc-card { width: 79%; top: 46.5%; }
+.vc-stage[data-scene="bottle"] .vc-card { width: 82%; }
+.vc-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10%/7%; }
+/* The filters match the light each card stands in in its video (measured against frames of the samples) */
+.vc-stage[data-scene="birthday"] canvas { filter: saturate(0.62) brightness(1.06); border-radius: 4.5%/3.2%; }
+.vc-stage[data-scene="bottle"] canvas { filter: brightness(0.86); border-radius: 3.5%/2.5%; }
+#vcCoverSide { transform: rotateY(180deg); }
+.vc-card.is-cover { transform: rotateY(-180deg); }
+.vc-stage.is-sample .vc-card { visibility: hidden; }
+.vc-stage-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 8px; }
+.vc-stage-buttons button, .vc-photo button, .vc-look { background: none; border: 0; padding: 12px 4px; font: inherit; font-size: 16px; color: var(--color-primary-light); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.vc button[hidden] { display: none; }
+
+.vc-scenes { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.vc-scenes legend, .vc-write label { display: block; font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--color-text-primary); }
+.vc-scenes label { position: relative; cursor: pointer; font-size: 15px; line-height: 1.4; color: var(--color-text-secondary); }
+.vc-scenes input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.vc-scenes img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; margin-bottom: 10px; outline: 3px solid transparent; outline-offset: 3px; }
+.vc-scenes input:checked + img { outline-color: var(--color-secondary); }
+.vc-scenes input:focus-visible + img { outline: 3px dashed #fff; }
+.vc-scenes strong { display: block; font-size: 17px; color: var(--color-text-primary); }
+
+.vc-names { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.vc-write input[type="text"], .vc-write textarea { display: block; width: 100%; padding: 13px 14px; border-radius: 6px; border: 1px solid #8f80a6; background: #14101d; color: #fff; font: inherit; font-size: 18px; line-height: 1.5; }
+.vc-write textarea { resize: vertical; min-height: 150px; }
+.vc-write ::placeholder { color: #a99bbd; opacity: 1; }
+.vc-write :is(input, textarea, summary):focus-visible, .vc button:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+.vc-write [aria-invalid="true"] { border-color: #ff9a9a; }
+.vc-count { font-size: 15px; margin: 6px 0 0; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.vc-count.is-over { color: #ffb3b3; font-weight: 700; }
+.vc-starters { margin: 12px 0 0; }
+.vc-starters summary { padding: 10px 0; cursor: pointer; font-size: 16px; color: var(--color-primary-light); }
+.vc-starters button { display: block; width: 100%; text-align: left; padding: 12px 0; background: none; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); font-family: 'Caveat', cursive; font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--color-text-primary); cursor: pointer; }
+.vc-starters button:hover { color: var(--color-secondary); }
+.vc-photo { margin-top: 24px; }
+.vc-photo[hidden] { display: none; }
+.vc-photo label { margin-bottom: 2px; }
+.vc-photo p { font-size: 16px; margin-bottom: 10px; color: var(--color-text-secondary); }
+.vc-photo input { max-width: 100%; font: inherit; font-size: 16px; color: var(--color-text-secondary); }
+.vc-photo input::file-selector-button { font: inherit; font-weight: 600; padding: 11px 16px; margin-right: 12px; border-radius: 6px; border: 1px solid #8f80a6; background: transparent; color: #fff; cursor: pointer; }
+.vc-look { display: none; }
+.vc .btn-primary.vc-btn { display: block; width: 100%; margin-top: 32px; color: #1A1625; text-align: center; }
+.vc .vc-btn[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
+.vc-note { font-size: 16px; margin-top: 14px; color: var(--color-text-secondary); }
+.vc-note.is-error { color: #ffb3b3; font-weight: 600; }
+
+.vc-how { max-width: 700px; margin-top: 96px; }
+.vc-how h2 { font-size: 38px; margin-bottom: 20px; }
+.vc-how dt { font-size: 18px; font-weight: 700; color: var(--color-text-primary); }
+.vc-how dd { margin: 4px 0 22px; }
+.vc-how dd, .vc-how p, .vc-done p { font-size: 18px; line-height: 1.6; color: var(--color-text-secondary); }
+.vc-done { max-width: 700px; }
+.vc-done p { margin-bottom: 16px; }
+.vc-done h2 { font-size: clamp(42px, 6vw, 68px); line-height: 1.02; margin-bottom: 20px; text-wrap: balance; }
+.vc-done h2:focus { outline: none; }
+
+@media (max-width: 860px) {
+    .vc { padding: 96px 20px 64px; }
+    .vc-head { margin-bottom: 32px; }
+    .vc-make { display: flex; flex-direction: column; align-items: stretch; gap: 28px; }
+    .vc-stage-col { position: static; align-self: center; max-width: 330px; scroll-margin-top: 80px; }
+    .vc-look { display: block; margin: 16px auto 0; }
+    .vc .btn-primary.vc-btn { margin-top: 12px; }
+}
+@media (max-width: 480px) {
+    .vc-scenes { gap: 10px; }
+    .vc-scenes span { font-size: 0; }
+    .vc-scenes strong { font-size: 15px; line-height: 1.25; }
+}
+@media (prefers-reduced-motion: reduce) { .vc-card { transition: none; } }

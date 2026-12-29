@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-design-concept="editorial">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Not for search engines until the order link below is set: remove this line then -->
+    <meta name="robots" content="noindex">
+    <meta name="description"
+        content="A short 3D film made for one person. Their name is on the card and your own words are inside. Order it, and we email you the video to send.">
+    <title>Personal Video Card - Made for One Person | The Vibe Check Project</title>
+
+    <link rel="canonical" href="https://thevibecheckproject.com/video-card">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thevibecheckproject.com/video-card">
+    <meta property="og:title" content="Personal Video Card - Made for One Person | The Vibe Check Project">
+    <meta property="og:description"
+        content="A short 3D film made for one person. Their name is on the card and your own words are inside. Order it, and we email you the video to send.">
+    <meta property="og:image" content="https://thevibecheckproject.com/assets/og-image.png">
+    <meta property="og:site_name" content="The Vibe Check Project">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Personal Video Card - Made for One Person | The Vibe Check Project">
+    <meta name="twitter:description"
+        content="A short 3D film made for one person. Their name is on the card and your own words are inside. Order it, and we email you the video to send.">
+    <meta name="twitter:image" content="https://thevibecheckproject.com/assets/og-image.png">
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E✨%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Outfit:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=af8e2c7f4d">
+    <link rel="stylesheet" href="css/video-card.css?v=8341cb59c3">
+</head>
+
+<body data-design-concept="editorial">
+    <!-- site-nav:start (generated from templates/partials/nav.html — edit there, then npm run build:layout) -->
+<nav id="nav" aria-label="Main">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <a href="index.html" class="nav-logo-link">✨ The Vibe Check Project</a>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li>
+                <a href="blog/index.html#crisis" class="nav-crisis-badge">
+                    <span class="nav-crisis-heart" aria-hidden="true">❤️</span>
+                    <span class="nav-crisis-text">Emergency Support</span>
+                </a>
+            </li>
+            <li><a href="send-card.html" class="nav-cta" data-nav="send">💌 Send a Card</a></li>
+            <li><a href="situations.html" data-nav="situations">Situations</a></li>
+            <li><a href="blog/index.html" data-nav="guides">Guides</a></li>
+            <li><a href="my-cards.html" data-nav="vibes">My Vibes</a></li>
+            <li><a href="faq.html" data-nav="faq">FAQ</a></li>
+            <li><a href="about.html" data-nav="about">About</a></li>
+        </ul>
+        <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Open navigation menu"
+            aria-expanded="false" aria-controls="nav-links">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+<!-- site-nav:end -->
+
+    <main class="vc">
+        <header class="vc-head">
+            <h1>A little film with their name on it.</h1>
+            <p>Pick a scene and write to them. What you see on the card is what they'll see in the video, with music,
+                sound and the moment it opens. We email it to you to send. <strong>$9.99, once.</strong></p>
+        </header>
+
+        <!-- data-link: the Stripe Payment Link. While it is empty the page works but says orders aren't open. -->
+        <form class="vc-make" id="vcForm" data-link="" novalidate>
+            <fieldset class="vc-scenes">
+                <legend>Choose the scene</legend>
+                <label><input type="radio" name="scene" value="birthday" checked>
+                    <img src="assets/video-card/thumb-birthday.webp" alt="" width="400" height="400">
+                    <span><strong>Birthday cake</strong> The candles blow out and confetti flies.</span></label>
+                <label><input type="radio" name="scene" value="chest">
+                    <img src="assets/video-card/thumb-chest.webp" alt="" width="400" height="400">
+                    <span><strong>Treasure chest</strong> It bursts open in a moonlit forest.</span></label>
+                <label><input type="radio" name="scene" value="bottle">
+                    <img src="assets/video-card/thumb-bottle.webp" alt="" width="400" height="400">
+                    <span><strong>Message in a bottle</strong> It washes up on a beach at night.</span></label>
+            </fieldset>
+
+            <div class="vc-stage-col" id="vcStageCol">
+                <div class="vc-stage" id="vcStage" data-scene="birthday">
+                    <img class="vc-set" id="vcSet" src="assets/video-card/scene-birthday.webp" alt="" width="720" height="1280">
+                    <div class="vc-card" id="vcCard" role="img" aria-label="A preview of your card">
+                        <canvas id="vcMessageSide" width="1024" height="1453"></canvas>
+                        <canvas id="vcCoverSide" width="1024" height="1453"></canvas>
+                    </div>
+                    <video id="vcVideo" controls playsinline preload="none" width="720" height="1280" hidden
+                        aria-label="Sample video card"></video>
+                </div>
+                <div class="vc-stage-buttons">
+                    <button type="button" id="vcFlip" hidden>Turn the card over</button>
+                    <button type="button" id="vcSample">Watch a sample video</button>
+                </div>
+            </div>
+
+            <div class="vc-write">
+                <div class="vc-names">
+                    <div><label for="vcTo">Their name</label>
+                        <input id="vcTo" name="to" type="text" autocomplete="off" maxlength="80" placeholder="Maya"></div>
+                    <div><label for="vcFrom">Your name</label>
+                        <input id="vcFrom" name="from" type="text" autocomplete="off" maxlength="80" placeholder="Jo"></div>
+                </div>
+                <label for="vcMessage">Your message</label>
+                <textarea id="vcMessage" name="message" rows="5" aria-describedby="vcCount"
+                    placeholder="Write it the way you'd say it to them."></textarea>
+                <p class="vc-count" id="vcCount">Up to 255 characters</p>
+                <details class="vc-starters">
+                    <summary>Not sure how to start?</summary>
+                    <div id="vcStarters"></div>
+                </details>
+                <div class="vc-photo" id="vcPhotoRow">
+                    <label for="vcPhoto">Add a photo, if you like</label>
+                    <p id="vcPhotoHelp">It lands first, then turns over to your message.</p>
+                    <input id="vcPhoto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="vcPhotoHelp">
+                    <button type="button" id="vcPhotoRemove" hidden>Remove the photo</button>
+                </div>
+                <button type="button" class="vc-look" id="vcLook">See your card</button>
+                <button type="submit" class="btn btn-primary vc-btn" id="vcOrder">Continue to payment</button>
+                <p class="vc-note" id="vcNote" role="status">$9.99 for one finished video. You pay on Stripe's page, and there's no account to make.</p>
+            </div>
+        </form>
+
+        <section class="vc-done" id="vcDone" hidden>
+            <h2 tabindex="-1">Thank you. We're making it now.</h2>
+            <p>Your video will come to the email address you gave at checkout, from wecare@thevibecheckproject.com. It's
+                usually there the same day, and within 2 days at most. If you can't find it, look in your spam folder.</p>
+            <p>Something wrong with it, or it hasn't come? Email
+                <a href="mailto:wecare@thevibecheckproject.com">wecare@thevibecheckproject.com</a> and we'll put it right.</p>
+            <p><a href="video-card.html">Make another one</a></p>
+        </section>
+
+        <section class="vc-how" id="vcHow">
+            <h2>Good to know</h2>
+            <dl>
+                <dt>What do I get?</dt>
+                <dd>An ordinary video file, about 20 seconds long and shaped for a phone. Text it, post it or keep it.</dd>
+                <dt>When does it come?</dt>
+                <dd>Usually the same day, and within 2 days at most.</dd>
+                <dt>Does a voice read it out?</dt>
+                <dd>No. There's music and sound, and they read your words on the card.</dd>
+                <dt>What if something's wrong?</dt>
+                <dd>Reply to the email within 30 days and we'll make it again for free.</dd>
+                <dt>Who sees my message?</dt>
+                <dd>Your video is made automatically, so normally nobody but you and the person you send it to. If a message
+                    has a web address in it, or looks threatening or explicit, a person checks it first. We never post your
+                    words or your photo, and we erase your order about 30 days after sending the video. The
+                    <a href="privacy.html">privacy policy</a> has the details.</dd>
+            </dl>
+            <p>Can't spend anything right now? <a href="send-card.html">Send a free card instead</a>.</p>
+        </section>
+    </main>
+
+    <!-- site-footer:start (generated from templates/partials/footer.html) -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h4>About</h4>
+                <p class="footer-about">
+                    The Vibe Check Project exists to spread positivity through daily affirmations and uplifting messages. Because small words make a big impact.
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Project</h4>
+                <ul class="footer-links">
+                    <li><a href="send-card.html">Send a Card</a></li>
+                    <li><a href="situations.html">Browse by Situation</a></li>
+                    <li><a href="blog/index.html">Advice &amp; Guides</a></li>
+                    <li><a href="my-cards.html">My Vibes</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="cookies.html">Cookie Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul class="footer-links">
+                    <li><a href="https://x.com/thevibecheckpro" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+                    <li><a href="https://www.tiktok.com/@thevibecheckproject" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                    <li><a href="https://ko-fi.com/thevibecheckproject" target="_blank" rel="noopener noreferrer">Ko-fi</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-disclaimer"><strong>Disclaimer:</strong> The Vibe Check Project provides peer emotional inspiration and positive support, not clinical therapy, psychotherapy, or medical care. If you or someone you know is in crisis, please call or text <strong>988</strong> (USA/Canada) or text <strong>HOME</strong> to <strong>741741</strong>.</p>
+            <p>✨ The Vibe Check Project • Spreading good since 2025</p>
+        </div>
+    </div>
+</footer>
+<!-- site-footer:end -->
+
+    <script src="js/core-utils.js?v=986d751688" defer></script>
+    <script src="js/gift-cards.js?v=b545329593" defer></script>
+    <script src="js/video-card.js?v=13b221cb8a" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+# Deploy: npx wrangler deploy -c workers/video-orders.toml   (docs/video-orders.md)
+name = "vibe-orders"
+main = "video-orders.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+keep_vars = true
+
+[triggers]
+crons = ["17 9 * * *"]          # once a night: erase what the privacy page says we erase
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vibe-orders"
+database_id = "6d634109-4d9e-4105-ac78-0daa0ff9ac81"

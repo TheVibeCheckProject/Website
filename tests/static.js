@@ -124,4 +124,15 @@ for (const rel of pages) {
     }
 }
 
+// ── Video card: the newsletter only mentions it, and search engines only see it, once every scene can be ordered ──
+{
+    const { VIDEO_CARD_OPEN } = require('../scripts/newsletter/email');
+    const html = read('video-card.html');
+    const links = [...html.matchAll(/data-link="([^"]*)"/g)].map(m => m[1]);
+    const open = links.length > 0 && links.every(l => l.startsWith('https://buy.stripe.com/'));
+    t.check(open || links.every(l => l === ''), 'video-card.html: the order link must be a Stripe Payment Link or empty');
+    t.check(VIDEO_CARD_OPEN === open, 'newsletter VIDEO_CARD_OPEN must match whether video-card.html takes orders');
+    t.check(/name="robots" content="noindex"/.test(html) === !open, 'video-card.html: noindex must go when orders open');
+}
+
 t.finish();

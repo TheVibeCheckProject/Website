@@ -33,7 +33,7 @@ Deploy the worker: `npx wrangler deploy -c workers/video-orders.toml`
 
 ## Opening orders (all in one push; `npm test` checks they agree)
 
-1. Stripe: one Payment Link, $9.99, quantity fixed at 1, no custom fields, after payment redirect to
+1. Stripe: one Payment Link, $2.99, quantity fixed at 1, no custom fields, after payment redirect to
    `https://thevibecheckproject.com/video-card.html?order=done`.
 2. Stripe webhook to `https://vibe-orders.caseagent72401.workers.dev/stripe` for `checkout.session.completed` and
    `checkout.session.async_payment_succeeded`. Set the two Stripe secrets on the worker.

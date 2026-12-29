@@ -31,7 +31,7 @@ const VIDEO_CARD_OPEN = false;
 function videoCardLine(email, open = VIDEO_CARD_OPEN) {
     if (!open || new Date(email.date + 'T12:00:00Z').getUTCDay() !== 0) return '';
     const url = `${SITE}/video-card.html?utm_source=mailerlite&utm_medium=email&utm_campaign=video_card`;
-    return `<p style="margin:20px 0 0;color:${C.muted};">P.S. Know someone with a birthday coming up? We can make them a <a href="${esc(url)}" style="color:${C.gold};">short film with their name and your words</a> for $9.99.</p>`;
+    return `<p style="margin:20px 0 0;color:${C.muted};">P.S. Know someone with a birthday coming up? We can make them a <a href="${esc(url)}" style="color:${C.gold};">short film with their name and your words</a> for $2.99.</p>`;
 }
 
 function renderEmail(email, { videoCardOpen = VIDEO_CARD_OPEN } = {}) {

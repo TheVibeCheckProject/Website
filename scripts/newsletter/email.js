@@ -26,7 +26,7 @@ function shareUrl(email) {
 
 // One line about the personal video card, on Sundays only: people signed up for daily vibes, not daily ads.
 // Turn it on when video-card.html takes orders (its Stripe links are set), never before.
-const VIDEO_CARD_OPEN = false;
+const VIDEO_CARD_OPEN = true;
 
 function videoCardLine(email, open = VIDEO_CARD_OPEN) {
     if (!open || new Date(email.date + 'T12:00:00Z').getUTCDay() !== 0) return '';

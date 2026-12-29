@@ -8,7 +8,6 @@ const SITEMAP_PATH = path.join(WEBSITE_DIR, 'sitemap.xml');
 
 // Pages to exclude from sitemap (e.g. non-content files and noindexed pages)
 const EXCLUDE_FILES = [
-    'video-card.html', // until its order links are set (it is noindex until then)
     'sitemap.xml',
     'robots.txt',
     'package.json',
